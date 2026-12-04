@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Maqueta de Estudio FV, portafolio de cocinas de Fernando Vergara.">
+<meta name="robots" content="noindex, nofollow">
+<title>Estudio FV — Cocinas de Fernando Vergara</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f6f0;
+  --cream: #efede4;
+  --ink: #202d27;
+  --moss: #3a4c3d;
+  --muted: #505e53;
+  --line: #d6d9cf;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, sans-serif;
+  --rail: clamp(210px, 15.3vw, 294px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
+a { color: inherit; text-underline-offset: .3em; }
+button, input, textarea { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #89522e; outline-offset: 5px; }
+[hidden] { display: none !important; }
+img { display: block; width: 100%; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.05; }
+h2 { font-size: clamp(2.15rem, 5vw, 4.5rem); letter-spacing: -.05em; }
+h3 { font-size: 1.8rem; letter-spacing: -.035em; }
+.skip { position: fixed; top: .5rem; left: .5rem; z-index: 5; padding: .6rem 1rem; background: white; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.rail { --bronze: #82664e; position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 2.65rem; overflow-y: auto; padding: clamp(1.75rem, 4.4vh, 2.75rem) clamp(1.4rem, 2.4vw, 2.9rem) 2rem; background: #fff; }
+.brand { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .45rem; color: var(--bronze); text-decoration: none; }
+.brand-mark { width: 70px; height: 53px; display: block; }
+.wordmark, .brand-name { display: block; font-family: var(--sans); font-weight: 750; text-transform: uppercase; line-height: 1.25; }
+.wordmark { font-size: .8rem; letter-spacing: .22em; }
+.brand-name { margin-top: .15rem; font-size: .65rem; letter-spacing: .11em; }
+.nav { display: grid; justify-items: start; gap: .3rem; }
+.nav a { display: block; width: fit-content; padding-bottom: .36rem; border-bottom: 2px solid #a28770; color: var(--bronze); font: bold 1.08rem/1.35 var(--serif); text-decoration: none; }
+.nav a:hover { color: #413629; border-color: currentColor; }
+.monogram { display: grid; flex: 0 0 auto; place-items: center; width: 47px; height: 48px; border: 1px solid var(--moss); border-radius: 14px 0 14px 0; font: 1.55rem/1 var(--serif); letter-spacing: -.17em; padding-right: .17em; }
+.button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: .66rem .86rem; border: 1px solid var(--moss); border-radius: 0; background: var(--moss); color: white; text-decoration: none; font-size: .88rem; font-weight: 550; }
+.button:hover { background: var(--ink); }
+.button.outline { background: transparent; color: var(--ink); }
+.button.outline:hover { background: var(--cream); }
+.rail-cta { display: block; justify-self: start; max-width: 17ch; min-height: 0; margin-top: .65rem; padding: .35rem 0; border: 0; background: none; color: #604b39; text-align: left; font: italic 1rem/1.35 var(--serif); text-decoration: underline; text-underline-offset: .25em; }
+.rail-cta:hover { color: var(--ink); background: none; }
+.rail-footer { display: grid; justify-items: start; gap: .65rem; margin-top: auto; color: #65625e; }
+.rail-footer > a { font: 600 .83rem/1.35 var(--serif); text-decoration: none; overflow-wrap: anywhere; }
+.rail-footer > a:hover { text-decoration: underline; }
+.social { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+.text-button { min-width: 0; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; text-underline-offset: .25em; }
+.social-icon { display: grid; place-items: center; width: 25px; height: 28px; border: 0; padding: 0; color: inherit; background: none; text-decoration: none; }
+.social-icon svg { width: 20px; height: 20px; display: block; }
+.social-icon:hover { color: var(--ink); }
+.rail-footer > .text-button, .credit { font: .68rem/1.45 var(--sans); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; }
+main { --gutter: clamp(1.25rem, 3.3vw, 3.25rem); margin-left: var(--rail); }
+.hero-stage { position: relative; overflow: hidden; width: 100%; height: 100vh; height: 100dvh; min-height: 385px; background: #39453b; }
+.hero-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #23190b18, #241c1345 50%, #21190d24 78%, #19160f80); }
+.hero-copy { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; padding-inline: 5%; }
+.hero-copy h1 { color: white; font-size: clamp(3rem, 4.45vw, 5.5rem); font-weight: 600; line-height: 1.04; letter-spacing: -.045em; text-shadow: 0 2px 16px #231b1355; }
+.hero-meta { display: flex; min-height: 54px; align-items: center; padding: .5rem var(--gutter); }
+.hero-meta p { font-size: .93rem; }
+.hero-meta small { display: inline-block; margin-left: .6rem; color: var(--muted); font-size: .8rem; }
+.carousel-controls {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(.7rem, 2vw, 1.6rem);
+  right: clamp(1rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background: #231f19a8;
+}
+.carousel-controls button { min-height: 46px; padding: .35rem .75rem; border: 0; background: transparent; font-size: .87rem; font-weight: 650; }
+.carousel-controls button + button { border-left: 1px solid #ffffff42; }
+.carousel-controls button:hover { background: #ffffff24; }
+.carousel-controls .pause { min-width: 44px; width: 44px; font-size: 1rem; }
+.content-section { max-width: 1340px; margin-inline: auto; padding: clamp(3.5rem, 8.5vw, 8rem) var(--gutter); scroll-margin-top: 2rem; }
+.section-intro { display: grid; gap: 1.1rem; max-width: 53ch; margin-bottom: clamp(1.65rem, 4vw, 3.2rem); }
+.section-intro p, .about p, .contact p { color: var(--muted); }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1rem, 3vw, 2.5rem); }
+.project { display: grid; width: 100%; min-width: 0; padding: 0; border: 0; background: none; text-align: left; }
+.project img { aspect-ratio: 1.55; height: 100%; object-fit: cover; background: var(--cream); }
+.project .image-wrap { display: block; overflow: hidden; }
+.project:hover img { transform: scale(1.035); }
+.project img { transition: transform .35s ease; }
+.project-label { display: grid; gap: .3rem; margin-top: .75rem; }
+.project-title { font: 1.65rem/1.13 var(--serif); letter-spacing: -.04em; }
+.project-label small { color: var(--muted); font-size: .84rem; }
+.about { display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr); gap: clamp(1.7rem, 7vw, 7rem); align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.portrait { display: grid; min-height: 290px; place-items: center; align-content: center; gap: .75rem; background: var(--cream); color: var(--muted); }
+.portrait .monogram { width: 70px; height: 70px; font-size: 2.3rem; }
+.portrait small { font-size: .85rem; }
+.about p { margin-top: 1.2rem; }
+.articles { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.5rem 4rem; }
+.article { border-top: 1px solid var(--line); }
+.article:last-child { border-bottom: 1px solid var(--line); }
+.article summary { min-height: 58px; padding: .95rem 0; cursor: pointer; font: clamp(1.2rem, 2.3vw, 1.7rem)/1.3 var(--serif); }
+.article p { max-width: 59ch; padding-bottom: 1rem; color: var(--muted); }
+.contact { margin-bottom: 2rem; padding: clamp(1.7rem, 5vw, 4.5rem); background: var(--cream); }
+.contact p { max-width: 54ch; margin: .9rem 0 1.3rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.mobile-footer { display: none; }
+dialog { width: min(640px, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: clamp(1.35rem, 4vw, 2.7rem); border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: #152019b5; }
+.dialog-close { display: block; margin: 0 0 .75rem auto; min-width: 44px; min-height: 44px; padding: .25rem .6rem; border: 1px solid var(--line); background: transparent; }
+dialog h2 { font-size: clamp(2rem, 6vw, 3.2rem); }
+dialog p { margin: .75rem 0 1rem; color: var(--muted); }
+.dialog-image { margin-bottom: 1rem; max-height: 38vh; object-fit: cover; }
+form { display: grid; gap: .75rem; }
+form label { display: grid; gap: .24rem; }
+form input, form textarea { display: block; width: 100%; min-height: 44px; padding: .55rem .65rem; border: 1px solid #818a7e; border-radius: 0; background: #fff; color: var(--ink); }
+form button { justify-self: start; }
+.form-status { margin-bottom: 0; }
+@media (max-width: 1000px) { :root { --rail: 198px; } .rail { padding-inline: 1.2rem; } }
+@media (min-width: 541px) and (max-width: 740px) {
+  :root { --rail: 150px; }
+  .rail { padding-inline: 1rem; gap: 2.4rem; }
+  .rail-footer > a { font-size: .72rem; }
+  .projects, .about, .articles { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .rail { position: static; width: 100%; gap: .9rem; padding: 1rem; overflow: visible; }
+  .nav { display: flex; align-items: center; flex-wrap: wrap; gap: .1rem .9rem; }
+  .nav a { padding-block: .35rem; font-size: .88rem; }
+  .rail-cta { margin-top: 0; }
+  .rail-footer { display: none; }
+  main { --gutter: .85rem; margin-left: 0; }
+  .hero-stage {
+    height: calc(100vh - var(--mobile-rail-height, 11rem));
+    height: calc(100dvh - var(--mobile-rail-height, 11rem));
+    min-height: 340px;
+  }
+  .carousel-controls { bottom: .7rem; right: .75rem; }
+  .hero-copy h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); }
+  .brand { flex-direction: row; align-items: center; }
+  .brand-mark { width: 44px; height: 34px; }
+  .hero-meta small { margin-left: .35rem; }
+  .about, .articles { grid-template-columns: 1fr; }
+  .about .portrait { grid-row: 2; min-height: 210px; }
+  .mobile-footer { display: grid; gap: .8rem; margin: 1.5rem 0; padding: 1.1rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+}
+@media (max-width: 420px) {
+  .projects { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="rail">
+  <a class="brand" href="#inicio" aria-label="Estudio FV, inicio">
+    <svg class="brand-mark" viewBox="0 0 74 56" fill="currentColor" aria-hidden="true"><path d="M2 2h36l-4 9H12v12h17l-4 9H12v22H2zM30 17h11l9 24L63 2h11L55 54H45z"/></svg>
+    <span><span class="wordmark">Estudio FV</span><span class="brand-name">Fernando Vergara</span></span>
+  </a>
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#acerca">Acerca de mí</a>
+    <a href="#articulos">Artículos</a>
+    <a href="#contacto">Contacto</a>
+    <button type="button" class="button rail-cta" data-form="consultation">Conversemos sobre tu cocina</button>
+  </nav>
+  <div class="rail-footer">
+    <a href="mailto:hola@fv.example">hola@fv.example</a>
+    <div class="social"><button class="social-icon" type="button" aria-label="Instagram" title="Instagram" data-placeholder="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></button><button class="social-icon" type="button" aria-label="Facebook" title="Facebook" data-placeholder="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="currentColor" stroke="none"/><path d="M14 21V12h3l.4-3h-3.4V7.6c0-1 .5-1.6 1.7-1.6H18V3.4h-2.5c-2.8 0-4.5 1.6-4.5 4.2V9H8.8v3H11v9" fill="white" stroke="none"/></svg></button><button class="social-icon" type="button" aria-label="Pinterest" title="Pinterest" data-placeholder="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m9 20 2-10m-3 3c-2-4 1-7 4.3-7 3.5 0 5.3 2.2 4.3 5.5-.9 3.7-4.3 4.2-5.4 1.5"/></svg></button></div>
+    <button class="text-button" type="button" data-placeholder="Privacidad">Privacidad</button>
+    <p class="credit">Diseño de Vidgi</p>
+  </div>
+</header>
+<main id="contenido">
+  <section class="hero" id="inicio" aria-label="Cocinas a medida" aria-roledescription="carrusel">
+    <div class="hero-stage">
+      <img class="hero-image" id="hero-image" src="assets/roble.webp" alt="Cocina conceptual en roble claro con isla de piedra y luz natural" fetchpriority="high">
+      <div class="hero-copy">
+        <h1>Cocinas para vivirlas.</h1>
+      </div>
+      <div class="carousel-controls" role="group" aria-label="Controles del carrusel">
+        <button type="button" id="previous" aria-controls="hero-image">Anterior</button>
+        <button type="button" class="pause" id="pause" aria-label="Pausar carrusel" aria-controls="hero-image">Ⅱ</button>
+        <button type="button" id="next" aria-controls="hero-image">Siguiente</button>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <p id="slide-caption" aria-live="off"><span id="slide-name">Roble y piedra</span><small id="slide-type">Imagen de muestra</small></p>
+    </div>
+  </section>
+
+  <section class="content-section" id="proyectos">
+    <div class="section-intro">
+      <h2>Proyectos</h2>
+      <p>Una isla para conversar mientras se cocina, un cajón a la altura justa, una madera que cambia con la luz. Cada proyecto empieza por la manera en que se vive la casa.</p>
+    </div>
+    <div class="projects">
+      <button type="button" class="project" data-project="0"><span class="image-wrap"><img src="assets/roble.webp" alt="" loading="lazy" width="960" height="640"></span><span class="project-label"><span class="project-title">Roble y piedra</span><small>Imagen de muestra · Cocina abierta</small></span></button>
+      <button type="button" class="project" data-project="1"><span class="image-wrap"><img src="assets/madera-recreacion.webp" alt="" loading="lazy" width="1672" height="941"></span><span class="project-label"><span class="project-title">Madera y carbón</span><small>Recreación digital · Cocina con isla</small></span></button>
+      <button type="button" class="project" data-project="2"><span class="image-wrap"><img src="assets/bicolor.webp" alt="" loading="lazy" width="1200" height="960"></span><span class="project-label"><span class="project-title">Cocina bicolor</span><small>Proyecto compartido · Verde petróleo y blanco</small></span></button>
+      <button type="button" class="project" data-project="3"><span class="image-wrap"><img src="assets/oliva.webp" alt="" loading="lazy" width="960" height="640"></span><span class="project-label"><span class="project-title">Verde oliva</span><small>Imagen de muestra · Cocina de apartamento</small></span></button>
+    </div>
+  </section>
+
+  <section class="content-section about" id="acerca">
+    <div class="portrait" aria-label="Marcador para el retrato de Fernando Vergara"><span class="monogram" aria-hidden="true">FV</span><small>Retrato de Fernando · por añadir</small></div>
+    <div>
+      <h2>Acerca de mí</h2>
+      <p>Soy Fernando Vergara. Para diseñar una cocina, primero quiero entender cómo la vas a usar. Dónde preparas el café, qué necesitas tener a mano y cómo se mueve la gente por la casa.</p>
+      <p>Con eso en mente, trabajo la distribución y los materiales para que cada decisión tenga sentido en tu día a día.</p>
+    </div>
+  </section>
+
+  <section class="content-section articles" id="articulos">
+    <div class="section-intro"><h2>Artículos</h2><p>Ideas para preparar tu próximo proyecto de cocina.</p></div>
+    <div>
+      <details class="article"><summary>Qué medir antes de rediseñar tu cocina</summary><p>Empieza por el ancho de las paredes y la altura del techo. Anota dónde están las ventanas, las tomas de agua y los enchufes, y toma una foto desde cada esquina. Con ese dibujo puedes conversar sobre la distribución en la primera consulta.</p></details>
+      <details class="article"><summary>Cómo combinar dos acabados en los muebles</summary><p>Prueba el color más oscuro en los muebles bajos y uno más claro arriba. Mira ambas muestras junto al mesón con luz de día y con las luces encendidas. La iluminación de tu cocina puede cambiar mucho cómo se ven juntas.</p></details>
+    </div>
+  </section>
+
+  <section class="content-section contact" id="contacto">
+    <h2>Contacto</h2>
+    <p>Cuéntame cómo es tu espacio y qué te gustaría cambiar. La primera consulta es gratuita.</p>
+    <div class="actions">
+      <button type="button" class="button" data-form="consultation">Conversemos sobre tu cocina</button>
+      <button type="button" class="button outline" data-form="quote">Solicitar una cotización</button>
+    </div>
+    <footer class="mobile-footer">
+      <a href="mailto:hola@fv.example">hola@fv.example</a>
+      <div class="social"><button class="text-button" type="button" data-placeholder="Instagram">Instagram</button><button class="text-button" type="button" data-placeholder="Pinterest">Pinterest</button><button class="text-button" type="button" data-placeholder="Privacidad">Privacidad</button></div>
+      <p>Diseño de Vidgi</p>
+    </footer>
+  </section>
+</main>
+
+<dialog id="project-dialog" aria-labelledby="project-heading">
+  <form method="dialog"><button class="dialog-close" type="submit" autofocus>Cerrar</button></form>
+  <img class="dialog-image" alt="">
+  <h2 id="project-heading"></h2>
+  <p class="project-description"></p>
+  <button type="button" class="button" data-form="quote">Quiero una cocina así</button>
+</dialog>
+
+<dialog id="form-dialog" aria-labelledby="form-heading">
+  <form method="dialog"><button class="dialog-close" type="submit" autofocus>Cerrar</button></form>
+  <h2 id="form-heading"></h2>
+  <p id="form-intro">Formulario de demostración. Los datos se descartan al cerrarlo.</p>
+  <form id="inquiry" aria-describedby="form-intro">
+    <label>Nombre <input name="name" autocomplete="name" required></label>
+    <label>Correo electrónico <input name="email" type="email" autocomplete="email" required></label>
+    <label id="date-field" hidden>Fecha que prefieres <input name="date" type="date"></label>
+    <label>¿Qué te gustaría cambiar? <textarea name="notes" rows="3"></textarea></label>
+    <button type="submit" class="button">Probar envío</button>
+    <p class="form-status" id="form-status" role="status" hidden>Solicitud simulada. No se enviaron datos ni se reservó una cita.</p>
+  </form>
+</dialog>
+
+<dialog id="placeholder-dialog" aria-labelledby="placeholder-heading">
+  <form method="dialog"><button class="dialog-close" type="submit" autofocus>Cerrar</button></form>
+  <h2 id="placeholder-heading"></h2>
+  <p id="placeholder-copy"></p>
+</dialog>
+
+<script>
+const projects = [
+  {name: 'Roble y piedra', type: 'Imagen de muestra', alt: 'Cocina en roble claro con isla de piedra y luz natural', description: 'Un ejemplo de cocina abierta con una isla de piedra clara y muebles en tonos de roble. La isla reúne la preparación de alimentos y el espacio para sentarse.'},
+  {name: 'Madera y carbón', type: 'Recreación digital', alt: 'Cocina con gabinetes de madera, isla oscura y listones verticales', description: 'Una isla de frente acanalado, muebles altos con acabado de madera y superficies oscuras. Las lámparas suspendidas marcan la zona de trabajo.'},
+  {name: 'Cocina bicolor', type: 'Proyecto compartido', alt: 'Cocina con muebles inferiores verde petróleo y superiores blancos', description: 'Blanco en los muebles altos y verde petróleo en los bajos. El contraste destaca la línea del mesón y deja respirar la pared de azulejos claros.'},
+  {name: 'Verde oliva', type: 'Imagen de muestra', alt: 'Cocina de apartamento en tonos verde oliva y piedra clara', description: 'Un ejemplo de cocina de apartamento con gabinetes en verde oliva, piedra clara y estantes de madera cerca de la zona de café.'},
+];
+
+const hero = document.querySelector('.hero');
+const heroImage = document.querySelector('#hero-image');
+const rail = document.querySelector('.rail');
+function fitMobileHero() {
+  document.documentElement.style.setProperty('--mobile-rail-height', rail.getBoundingClientRect().height + 'px');
+}
+fitMobileHero();
+new ResizeObserver(fitMobileHero).observe(rail);
+const caption = document.querySelector('#slide-caption');
+const slideName = document.querySelector('#slide-name');
+const slideType = document.querySelector('#slide-type');
+const pause = document.querySelector('#pause');
+const projectCards = [...document.querySelectorAll('[data-project]')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let current = 0;
+let playing = !reducedMotion.matches;
+let playOnControl = false;
+let timer;
+
+function showSlide(index, manual = false) {
+  current = (index + projects.length) % projects.length;
+  const project = projects[current];
+  heroImage.src = projectCards[current].querySelector('img').src;
+  heroImage.alt = project.alt;
+  caption.setAttribute('aria-live', manual ? 'polite' : 'off');
+  slideName.textContent = project.name;
+  slideType.textContent = project.type;
+}
+
+function syncCarousel() {
+  clearInterval(timer);
+  pause.textContent = playing ? 'Ⅱ' : '▶';
+  pause.setAttribute('aria-label', playing ? 'Pausar carrusel' : 'Reproducir carrusel');
+  if (playing && !document.hidden && (playOnControl || !hero.matches(':hover, :focus-within'))) {
+    timer = setInterval(() => showSlide(current + 1), 6000);
+  }
+}
+
+function selectSlide(index) {
+  playing = false;
+  playOnControl = false;
+  showSlide(index, true);
+  syncCarousel();
+}
+document.querySelector('#previous').addEventListener('click', () => selectSlide(current - 1));
+document.querySelector('#next').addEventListener('click', () => selectSlide(current + 1));
+pause.addEventListener('click', () => {
+  playing = !playing;
+  playOnControl = playing;
+  syncCarousel();
+});
+for (const event of ['mouseenter', 'mouseleave', 'focusin', 'focusout']) {
+  hero.addEventListener(event, () => {
+    if (event === 'mouseleave' || event === 'focusout') playOnControl = false;
+    setTimeout(syncCarousel, 0);
+  });
+}
+document.addEventListener('visibilitychange', syncCarousel);
+reducedMotion.addEventListener('change', () => {
+  playing = !reducedMotion.matches;
+  playOnControl = false;
+  syncCarousel();
+});
+showSlide(0);
+syncCarousel();
+
+const projectDialog = document.querySelector('#project-dialog');
+const projectImage = projectDialog.querySelector('.dialog-image');
+let selectedProject = '';
+for (const card of projectCards) {
+  card.addEventListener('click', () => {
+    const project = projects[Number(card.dataset.project)];
+    selectedProject = project.name;
+    projectImage.src = card.querySelector('img').src;
+    projectImage.alt = project.alt;
+    document.querySelector('#project-heading').textContent = project.name;
+    document.querySelector('.project-description').textContent = project.description;
+    projectDialog.showModal();
+  });
+}
+
+const formDialog = document.querySelector('#form-dialog');
+const inquiry = document.querySelector('#inquiry');
+const status = document.querySelector('#form-status');
+for (const button of document.querySelectorAll('[data-form]')) {
+  button.addEventListener('click', () => {
+    const consultation = button.dataset.form === 'consultation';
+    const fromProject = projectDialog.open;
+    projectDialog.close();
+    inquiry.reset();
+    status.hidden = true;
+    document.querySelector('#date-field').hidden = !consultation;
+    document.querySelector('#form-heading').textContent = consultation ? 'Agenda una consulta' : 'Solicita una cotización';
+    if (fromProject) inquiry.elements.notes.value = 'Me interesa el proyecto ' + selectedProject + '.';
+    formDialog.showModal();
+  });
+}
+// shortcut: form previews only, connect a lead inbox and calendar when the prototype is approved.
+inquiry.addEventListener('submit', (event) => {
+  event.preventDefault();
+  inquiry.reset();
+  status.hidden = false;
+});
+formDialog.addEventListener('close', () => inquiry.reset());
+
+const placeholderDialog = document.querySelector('#placeholder-dialog');
+for (const button of document.querySelectorAll('[data-placeholder]')) {
+  button.addEventListener('click', () => {
+    const label = button.dataset.placeholder;
+    document.querySelector('#placeholder-heading').textContent = label;
+    document.querySelector('#placeholder-copy').textContent = label === 'Privacidad'
+      ? 'La política de privacidad queda pendiente. Esta maqueta procesa el formulario solo en tu navegador.'
+      : 'Este espacio se activará cuando se confirme el perfil del estudio.';
+    placeholderDialog.showModal();
+  });
+}
+</script>
+</body>
+</html>
